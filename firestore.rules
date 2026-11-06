@@ -1,0 +1,119 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isSuperadmin() {
+      return isSignedIn() && (
+        request.auth.token.email.matches('.*cesitar.*') ||
+        request.auth.token.email.matches('.*alfon.*') ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['superadmin', 'admin']))
+      );
+    }
+
+    // 1. Perfiles de usuario:
+    // Lectura permitida para autenticados (para avatares, comentarios de tareas y Central)
+    // Escritura para su dueño o para el superadministrador
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(uid) || isSuperadmin();
+
+      // Dispositivos vinculados del usuario
+      match /linked_devices/{deviceId} {
+        allow read, write: if isOwner(uid) || isSuperadmin();
+      }
+    }
+
+    // 2. Proyectos personales
+    match /projects/{projectId} {
+      allow read, update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isSuperadmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // 3. Tareas y subtareas
+    match /tasks/{taskId} {
+      allow read, update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isSuperadmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // 4. Notas rápidas
+    match /notes/{noteId} {
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // 5. Notificaciones de usuario
+    match /notifications/{notificationId} {
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn();
+    }
+
+    // 6. Actividad reciente
+    match /activity/{activityId} {
+      allow read, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isSuperadmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // 7. Portafolio público compartido de proyectos
+    match /shares/{shareId} {
+      allow get: if true;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if
+        (isSignedIn() && resource.data.ownerId == request.auth.uid)
+        ||
+        (resource.data.active == true &&
+         resource.data.role == 'editor' &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['projectsSnapshot', 'updatedAt']));
+      allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // 8. Carpetas de Documentos (Drive)
+    match /folders/{folderId} {
+      allow get: if true;
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isSuperadmin());
+    }
+
+    // 9. Archivos de Documentos (Drive)
+    match /files/{fileId} {
+      allow get: if true;
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isSuperadmin());
+    }
+
+    // 10. Enlaces públicos compartidos de archivos y carpetas
+    match /document_shares/{shareId} {
+      allow get: if true;
+      allow list, create, update, delete: if isSignedIn();
+    }
+
+    // 11. Configuración de Planes de almacenamiento (BASIC, WAO, FULL)
+    match /plans/{planId} {
+      allow read: if true;
+      allow write: if isSuperadmin();
+    }
+
+    // 12. Auditoría administrativa de Central
+    match /admin_audit/{auditId} {
+      allow read, create: if isSuperadmin();
+    }
+
+    // 13. Códigos efímeros de vinculación de dispositivos
+    match /device_link_codes/{codeHash} {
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+  }
+}

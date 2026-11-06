@@ -1,0 +1,463 @@
+/* =========================================================
+   FILE: src/styles/responsive.css
+   PURPOSE: Adaptación completa a laptop, tablet y celular. Convierte
+   el sidebar en cajón deslizante, reordena tarjetas y evita
+   contenido cortado o scroll horizontal en cualquier tamaño.
+   ========================================================= */
+
+/* Evita scroll horizontal accidental en toda la app */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* ================= LAPTOP / PANTALLAS MEDIANAS (<=1200px) ================= */
+@media (max-width: 1200px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-side-column {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .home-side-column > * {
+    flex: 1 1 280px;
+  }
+
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= TABLET (<=1024px) ================= */
+@media (max-width: 1024px) {
+  .app-sidebar {
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: 90;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .home-lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-list {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-showcase {
+    display: none;
+  }
+}
+
+/* ================= TABLET CHICA / MÓVIL GRANDE (<=768px) ================= */
+@media (max-width: 768px) {
+  .app-topbar {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .app-content {
+    padding: 1rem 0.9rem;
+  }
+
+  .topbar-search {
+    min-width: 0;
+  }
+
+  .topbar-search kbd {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .topbar-profile-info {
+    display: none;
+  }
+
+  .topbar-profile-btn {
+    padding: 0.15rem;
+    gap: 0;
+  }
+
+  .topbar-profile-btn > svg {
+    display: none;
+  }
+
+  .topbar-popover {
+    position: fixed;
+    top: 54px;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    max-width: none;
+    z-index: 120;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .topbar-profile-menu {
+    width: auto;
+    max-width: 250px;
+    left: auto;
+    right: 0.75rem;
+  }
+
+  .home-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-hero-quote {
+    display: none;
+  }
+
+  .home-hero-cta {
+    width: 100%;
+  }
+
+  .home-hero-cta.btn {
+    justify-content: center;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-hero-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-detail-hero-top .btn {
+    justify-content: center;
+  }
+
+  .settings-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-row .btn {
+    justify-content: center;
+  }
+
+  .link-row {
+    flex-wrap: wrap;
+  }
+
+  .link-row .field-input {
+    min-width: 140px;
+  }
+
+  .calendar-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .system-viewer-overlay {
+    padding: 0;
+  }
+
+  .system-viewer-card {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    border-radius: 0;
+    border: none;
+  }
+
+  .system-viewer-domain {
+    display: none;
+  }
+}
+
+/* ================= MÓVIL (<=480px) ================= */
+@media (max-width: 480px) {
+  body {
+    font-size: 13.5px;
+  }
+
+  .app-sidebar {
+    width: 86vw;
+    max-width: 300px;
+  }
+
+  .app-topbar {
+    padding: 0.5rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .mobile-menu-btn {
+    padding: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .topbar-search {
+    padding: 0.38rem 0.55rem;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .topbar-search input {
+    font-size: 0.78rem;
+  }
+
+  .topbar-actions {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle-track {
+    width: 38px;
+    height: 22px;
+  }
+
+  .theme-toggle-thumb {
+    width: 16px;
+    height: 16px;
+  }
+
+  .theme-toggle-dark .theme-toggle-thumb {
+    transform: translateX(16px);
+  }
+
+  .topbar-bell {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .topbar-profile-btn {
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .topbar-popover {
+    top: 50px;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .topbar-profile-menu {
+    right: 0.5rem;
+    max-width: 220px;
+  }
+
+  .app-content {
+    padding: 0.85rem 0.7rem;
+  }
+
+  .home-hero-title {
+    font-size: 1.35rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    padding: 0.8rem 0.65rem;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .stat-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stat-card-value {
+    font-size: 1.15rem;
+  }
+
+  .stat-card-label {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .project-detail-title-input {
+    font-size: 1.2rem;
+  }
+
+  .modal-card {
+    padding: 1.25rem 1rem;
+    width: calc(100vw - 1.5rem);
+    max-width: none;
+  }
+
+  .login-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .login-form-side {
+    padding: 1rem;
+  }
+
+  .documents-search {
+    max-width: none;
+    width: 100%;
+  }
+
+  .document-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .document-row-actions {
+    margin-left: auto;
+  }
+
+  .calendar-nav-title {
+    font-size: 1rem;
+  }
+
+  .calendar-weekday-row span {
+    font-size: 0.65rem;
+  }
+
+  .calendar-cell-inner {
+    padding: 0.2rem;
+    min-height: 48px;
+  }
+
+  .system-viewer-header {
+    padding: 0.5rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .system-viewer-fullscreen-btn span,
+  .system-viewer-external-btn span {
+    display: none;
+  }
+}
+
+/* ================= CELULARES DELGADOS (<=360px) ================= */
+@media (max-width: 360px) {
+  .app-topbar {
+    padding: 0.4rem 0.45rem;
+    gap: 0.25rem;
+  }
+
+  .topbar-actions {
+    gap: 0.25rem;
+  }
+
+  .topbar-search {
+    padding: 0.35rem 0.45rem;
+  }
+
+  .topbar-search input::placeholder {
+    content: "Buscar...";
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card-label {
+    white-space: normal;
+  }
+
+  .filter-row {
+    gap: 0.35rem;
+  }
+
+  .filter-chip {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.74rem;
+  }
+}
+
+/* ================= PORTAFOLIO PÚBLICO ================= */
+@media (max-width: 768px) {
+  .public-portfolio-page {
+    padding: 1.1rem 1rem 2.5rem;
+  }
+
+  .public-portfolio-owner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .public-ad-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .public-ad-banner .btn-primary {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .share-suggestion-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .share-link-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

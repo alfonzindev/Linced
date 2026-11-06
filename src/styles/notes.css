@@ -1,0 +1,89 @@
+/* =========================================================
+   FILE: src/styles/notes.css
+   PURPOSE: Estilos del módulo de Notas — cuadrícula de notas tipo
+   "sticky note" con edición en línea y auto-guardado.
+   ========================================================= */
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.note-card {
+  border-radius: var(--radius-lg);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-sm);
+  color: #1f2937;
+  min-height: 200px;
+}
+
+[data-theme="dark"] .note-card {
+  color: #1f2937;
+  opacity: 0.94;
+}
+
+.note-title-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: inherit;
+}
+
+.note-content-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  flex: 1;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: inherit;
+  line-height: 1.5;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(31, 41, 55, 0.6);
+}
+
+.note-delete-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: inherit;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.note-delete-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.note-confirm-delete {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.note-confirm-delete button {
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: inherit;
+}

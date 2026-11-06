@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "linced-ac560"
+  },
+  "targets": {
+    "linced-ac560": {
+      "hosting": {
+        "linced": [
+          "linced"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

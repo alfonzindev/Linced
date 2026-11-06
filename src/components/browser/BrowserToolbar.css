@@ -1,0 +1,272 @@
+/* =========================================================
+   FILE: src/components/browser/BrowserToolbar.css
+   PURPOSE: Estilos para la barra del navegador integrado (Desktop)
+   con soporte completo para Dark Mode y Light Mode, diseño
+   consistente con el sistema de diseño de LINced.
+   ========================================================= */
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.browser-toolbar-nav-group,
+.browser-toolbar-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.browser-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 0.55rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+
+.browser-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.browser-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.browser-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+
+.browser-nav-btn {
+  width: 32px;
+  padding: 0;
+  color: var(--text-secondary);
+}
+
+.browser-nav-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.browser-address-form {
+  flex: 1;
+  display: flex;
+  margin: 0 0.25rem;
+  min-width: 0;
+}
+
+.browser-address-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 0.25rem 0 0.45rem;
+  height: 32px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+}
+
+.browser-address-bar:focus-within {
+  border-color: var(--accent-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  background: var(--bg-surface);
+}
+
+.browser-protocol-indicator {
+  display: flex;
+  align-items: center;
+  margin-right: 0.4rem;
+  flex-shrink: 0;
+}
+
+.protocol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.protocol-badge:hover {
+  filter: brightness(1.08);
+  transform: translateY(-0.5px);
+}
+
+.protocol-https {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.protocol-http {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+.browser-address-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-family: inherit;
+  padding: 0 0.35rem 0 0.15rem;
+  min-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-address-input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
+.browser-go-btn {
+  height: 24px;
+  min-width: 34px;
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--accent-600);
+  border: 1px solid var(--accent-600);
+  color: #ffffff;
+  border-radius: 5px;
+}
+
+.browser-go-btn:hover {
+  background: var(--accent-500);
+  border-color: var(--accent-500);
+  color: #ffffff;
+}
+
+.browser-external-btn {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--accent-600);
+}
+
+[data-theme="dark"] .browser-external-btn {
+  color: #60a5fa;
+}
+
+.browser-external-btn:hover {
+  background: var(--accent-50);
+  border-color: var(--accent-500);
+  color: var(--accent-700);
+}
+
+[data-theme="dark"] .browser-external-btn:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--accent-500);
+  color: #93c5fd;
+}
+
+.browser-external-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .browser-external-text {
+    display: none;
+  }
+}
+
+/* Área montura para el viewport de WebView2 en Desktop */
+.browser-desktop-viewport {
+  position: relative;
+  flex: 1 1 0%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-surface);
+  overflow: hidden;
+  pointer-events: none; /* el HWND nativo recibe clicks directos; React no intercepta */
+}
+
+.browser-desktop-loading-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.browser-desktop-loading-text {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.browser-desktop-error-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.browser-desktop-error-view h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.browser-desktop-error-view p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 320px;
+}

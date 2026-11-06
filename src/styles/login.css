@@ -1,0 +1,220 @@
+/* =========================================================
+   FILE: src/styles/login.css
+   PURPOSE: Estilos de la pantalla de acceso — panel de marca a la
+   izquierda y formulario de autenticación a la derecha.
+   ========================================================= */
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-app);
+}
+
+.login-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 4rem;
+  background: linear-gradient(160deg, var(--sidebar-bg-from) 0%, var(--sidebar-bg-to) 100%);
+  color: #fff;
+}
+
+.login-showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.login-showcase-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px;
+}
+
+.login-showcase h2 {
+  color: #fff;
+  font-size: 1.9rem;
+  max-width: 420px;
+  line-height: 1.25;
+}
+
+.login-showcase p {
+  color: #9aa5c0;
+  max-width: 420px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.login-showcase-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.login-showcase-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.login-showcase-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-500);
+}
+
+.login-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.login-header {
+  margin-bottom: 0.25rem;
+}
+
+.login-title {
+  font-size: 1.4rem;
+}
+
+.login-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.login-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.login-alert-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.login-alert-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-container .field-input {
+  flex: 1;
+  padding-right: 4.2rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  color: var(--accent-600);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.google-login-btn {
+  width: 100%;
+  padding: 0.7rem;
+}
+
+.login-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.login-link-btn,
+.login-secondary-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent-600);
+}
+
+.login-secondary-btn {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.login-link-btn:hover,
+.login-secondary-btn:hover {
+  color: var(--accent-700);
+}
